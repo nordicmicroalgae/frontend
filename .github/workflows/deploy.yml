@@ -25,7 +25,7 @@ jobs:
           eval "$( ssh-agent )"
           ssh-add - <<< "${{ env.PRIVATE_KEY }}"
           printenv|egrep -e SSH_AUTH_SOCK -e SSH_AGENT_PID >> $GITHUB_ENV
-          mkdir ~/.ssh
+          mkdir -p ~/.ssh
           echo "${{ env.FINGERPRINT }}" >> ~/.ssh/known_hosts
 
       - name: Prepare remote target for deploy
@@ -56,7 +56,7 @@ jobs:
       - name: Switch release folders
         run: |
           ssh ${{ env.REMOTE_USER }}@${{ env.REMOTE_HOST }} " \
-            mv ${{ env.REMOTE_DEST }}/release ${{ env.REMOTE_DEST }}/release.old && \ 
+            mv ${{ env.REMOTE_DEST }}/release ${{ env.REMOTE_DEST }}/release.old && \
             mv ${{ env.REMOTE_DEST }}/release.new ${{ env.REMOTE_DEST }}/release"
 
       - name: Start service
