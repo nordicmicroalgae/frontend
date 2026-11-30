@@ -1,3 +1,6 @@
+## 2.4.7 (November 30, 2026)
+- Small fix to build script.
+
 ## 2.4.6 (September 24, 2026)
 
 - Security mitigations from dependabot.
