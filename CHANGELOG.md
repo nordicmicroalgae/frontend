@@ -1,4 +1,8 @@
-## 2.4.8 (August 3, 2026)
+## 2.4.9 (December 1, 2026)
+
+- Security mitigations from dependabot.
+
+## 2.4.8 (December 1, 2026)
 
 - Security mitigations from dependabot.
 
